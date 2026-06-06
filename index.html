@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodConnect | Smart Blood Donation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo">
+        <span>🩸</span> BloodConnect
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#find">Find Donor</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#request">Request Blood</a></li>
+        <li><a href="#admin">Admin</a></li>
+      </ul>
+
+      <button class="theme-btn" id="themeBtn">🌙</button>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="tag">Smart Emergency Blood Donation Platform</p>
+      <h1>Find Blood Donors Near You in Minutes</h1>
+      <p>
+        BloodConnect helps hospitals, patients and donors connect quickly during emergency situations.
+        Register as a donor or raise a blood request instantly.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#find" class="btn primary">Find Donor</a>
+        <a href="#register" class="btn secondary">Become Donor</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Emergency Request</h3>
+      <p>Need blood urgently?</p>
+      <a href="#request" class="btn primary full">Request Now</a>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stat-card">
+      <h2 id="totalDonors">0</h2>
+      <p>Total Donors</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="availableDonors">0</h2>
+      <p>Available Donors</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="totalRequests">0</h2>
+      <p>Blood Requests</p>
+    </div>
+    <div class="stat-card">
+      <h2 id="fulfilledRequests">0</h2>
+      <p>Fulfilled Requests</p>
+    </div>
+  </section>
+
+  <section class="section" id="find">
+    <div class="section-title">
+      <p>Search Blood Donors</p>
+      <h2>Find Compatible Donors</h2>
+    </div>
+
+    <div class="filter-box">
+      <select id="filterBlood">
+        <option value="">All Blood Groups</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+
+      <input type="text" id="filterCity" placeholder="Search by city..." />
+
+      <select id="filterAvailability">
+        <option value="">All Donors</option>
+        <option value="Available">Available Only</option>
+        <option value="Unavailable">Unavailable</option>
+      </select>
+
+      <button class="btn primary" id="searchBtn">Search</button>
+      <button class="btn secondary" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="donor-grid" id="donorGrid"></div>
+  </section>
+
+  <section class="section light-section" id="register">
+    <div class="section-title">
+      <p>Join as a Donor</p>
+      <h2>Register Blood Donor</h2>
+    </div>
+
+    <form class="form-card" id="donorForm">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" id="donorName" required placeholder="Enter full name" />
+      </div>
+
+      <div class="input-group">
+        <label>Age</label>
+        <input type="number" id="donorAge" required min="18" max="65" placeholder="18 - 65" />
+      </div>
+
+      <div class="input-group">
+        <label>Blood Group</label>
+        <select id="donorBlood" required>
+          <option value="">Select Blood Group</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="donorPhone" required placeholder="10 digit mobile number" />
+      </div>
+
+      <div class="input-group">
+        <label>City</label>
+        <input type="text" id="donorCity" required placeholder="Enter city" />
+      </div>
+
+      <div class="input-group">
+        <label>Last Donation Date</label>
+        <input type="date" id="lastDonation" />
+      </div>
+
+      <div class="input-group">
+        <label>Availability</label>
+        <select id="donorAvailable" required>
+          <option>Available</option>
+          <option>Unavailable</option>
+        </select>
+      </div>
+
+      <button class="btn primary full" type="submit">Register Donor</button>
+    </form>
+  </section>
+
+  <section class="section" id="request">
+    <div class="section-title">
+      <p>Emergency Help</p>
+      <h2>Request Blood</h2>
+    </div>
+
+    <form class="form-card" id="requestForm">
+      <div class="input-group">
+        <label>Patient Name</label>
+        <input type="text" id="patientName" required placeholder="Enter patient name" />
+      </div>
+
+      <div class="input-group">
+        <label>Required Blood Group</label>
+        <select id="requestBlood" required>
+          <option value="">Select Blood Group</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+          <option>O+</option>
+          <option>O-</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Units Required</label>
+        <input type="number" id="bloodUnits" min="1" required placeholder="Example: 2" />
+      </div>
+
+      <div class="input-group">
+        <label>Hospital Name</label>
+        <input type="text" id="hospitalName" required placeholder="Enter hospital name" />
+      </div>
+
+      <div class="input-group">
+        <label>City</label>
+        <input type="text" id="requestCity" required placeholder="Enter city" />
+      </div>
+
+      <div class="input-group">
+        <label>Contact Number</label>
+        <input type="tel" id="requestPhone" required placeholder="10 digit mobile number" />
+      </div>
+
+      <div class="input-group full-input">
+        <label>Emergency Level</label>
+        <select id="emergencyLevel" required>
+          <option>Normal</option>
+          <option>Urgent</option>
+          <option>Critical</option>
+        </select>
+      </div>
+
+      <button class="btn primary full" type="submit">Submit Request</button>
+    </form>
+  </section>
+
+  <section class="section admin-section" id="admin">
+    <div class="section-title">
+      <p>Admin Dashboard</p>
+      <h2>Manage Donors and Requests</h2>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn primary" id="exportDonorsBtn">Export Donors CSV</button>
+      <button class="btn secondary" id="exportRequestsBtn">Export Requests CSV</button>
+      <button class="btn danger" id="clearDataBtn">Reset Demo Data</button>
+    </div>
+
+    <div class="dashboard-box">
+      <h3>Blood Group Availability</h3>
+      <div class="chart" id="bloodChart"></div>
+    </div>
+
+    <div class="table-box">
+      <h3>Recent Blood Requests</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Blood</th>
+              <th>Units</th>
+              <th>Hospital</th>
+              <th>City</th>
+              <th>Emergency</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="requestTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <h3>Registered Donors</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Blood</th>
+              <th>Phone</th>
+              <th>City</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="donorTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BloodConnect | Developed using HTML, CSS and JavaScript</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
